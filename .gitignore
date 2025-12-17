@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Data outputs (keep source; ignore intermediates/finals)
+data/*/intermediate/
+data/*/final/
+
+# Logs and temp
+*.log
+*.tmp
+
+# Notebooks
+.ipynb_checkpoints/
