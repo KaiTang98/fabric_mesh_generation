@@ -80,6 +80,17 @@ Behavior:
 python src\step3_visualize.py -f collar_fabric --no-show -s data\collar_fabric\final\preview_collar_fabric.png
 ```
 
+2D mode with indices (projected to XY):
+```cmd
+python src\step3_visualize.py -f collar_fabric --mode 2d
+```
+Options:
+- `--index-type vertex|face` (default `vertex`): label vertex indices or face (triangle) indices
+- `--no-index`: hide indices
+- `--start <n>`: start index labeling from n (default 0)
+- `--limit <k>`: label at most k items (default 1000)
+- `--vertex-decimals <d>`: rounding precision to merge duplicate vertices (default 6)
+
 ## Notes
 - This tool assumes the fabric mesh lies on the XY plane and that any non-zero `z` values are due to precision noise.
 - Normals are recomputed after flattening to keep the STL consistent.
@@ -95,3 +106,19 @@ python src\step3_visualize.py -f collar_fabric --no-show -s data\collar_fabric\f
 - Constraints for borders and holes
 - Export to other 2D-friendly formats
  - MeshLab resampling integration or scripted pipeline
+
+**Step 4 — Export OBJ (from final STL)**
+```cmd
+python src\step4_export_obj.py -f collar_fabric
+```
+Behavior:
+- Defaults to `data\<fabric>\final\remesh_<fabric>.stl`; falls back to newest STL in `final`, then `intermediate`.
+- Converts units from millimeters to meters by default.
+- Writes OBJ to `data\<fabric>\final\obj_<fabric>.obj` by default.
+- Deduplicates vertices with rounding (default 6 decimals) to merge shared vertices.
+
+Options:
+```cmd
+python src\step4_export_obj.py -f <fabric> -i path\to\mesh.stl -o path\to\out.obj --vertex-decimals 8 --from-units mm --to-units m
+```
+If `-f` is omitted, you must provide `-i`. Without `-f`, the default output is alongside the input STL with `.obj` extension.
